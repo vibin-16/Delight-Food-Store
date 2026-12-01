@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<head>
+    <style>
+        .btn{
+            background-color: rgb(226, 28, 94);
+        }
+        .pad{
+            padding-left: 550px;
+            padding-top: 60px;
+        }
+    </style>
+    
+</head>
+<body>
+
+            <h1 class=" fw-bolder text-center">LOGIN</h1>
+             <form method="POST" action="{% url 'login' %}" class="pad ">
+                    {% csrf_token %}
+                    <!-- <lable>username</lable>
+                    <input type="text" placeholder="enter username" name="username">
+                    <lable>password</lable>
+                    <input type="password" placeholder="enter password" name="password">
+                    <button>submit</button> -->
+                <div class="mb-3 w-50 ">
+                  <label for="usernameee" class="form-label">username</label>
+                  <input type="text" class=" form-control form-control-lg" name="username">
+                  
+                </div>
+                <div class="mb-3 w-50"> 
+                  <label for="exampleInputPassword1" class="form-label">Password</label>
+                  <input type="password" class="form-control form-control-lg " name="password">
+                </div>
+           
+                <button type="submit" class="btn btn-dark">Submit</button>
+              </form>
+
+</body>
+{% endblock %}
+
+
+
+

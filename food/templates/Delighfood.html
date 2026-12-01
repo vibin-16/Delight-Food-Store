@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main>
+  <section class="home-hero container-fluid px-0" aria-label="Featured collections">
+    <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="{% static 'images/rice_banner_big_size.webp' %}" class="d-block w-100 hero-image" alt="Delight regional rice collection">
+        </div>
+        <div class="carousel-item">
+          <img src="{% static 'images/2.webp' %}" class="d-block w-100 hero-image" alt="Delight handcrafted thokku collection">
+        </div>
+        <div class="carousel-item">
+          <img src="{% static 'images/3.webp' %}" class="d-block w-100 hero-image" alt="Delight traditional foods">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev" aria-label="Previous featured collection">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next" aria-label="Next featured collection">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="home-intro container text-center">
+    <p class="eyebrow">A little taste of home</p>
+    <h1>Good food. Rich traditions.</h1>
+    <p class="intro-copy">Explore regional favourites, sweets, snacks and more from Delight Foods.</p>
+    <div class="home-actions">
+      <a class="btn btn-brand btn-lg" href="#products">Shop all products</a>
+      <a class="btn btn-outline-brand btn-lg" href="#offers">See current offers</a>
+    </div>
+  </section>
+
+  <section class="store-section offers-section" id="offers">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A good time to stock up</p>
+          <h2>Special offers</h2>
+        </div>
+        <a class="section-link" href="#products">Browse everything <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="row g-4">
+        {% for product in sale_products %}
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="product-card h-100">
+            <a class="product-image-link" href="{% url 'product' product.id %}" aria-label="View {{ product.name }}">
+              {% if product.image %}<img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+              <span class="sale-badge">On offer</span>
+            </a>
+            <div class="product-info">
+              <h3><a href="{% url 'product' product.id %}">{{ product.name }}</a></h3>
+              {% if product.description %}<p class="product-description">{{ product.description }}</p>{% endif %}
+              <p class="product-price"><del>${{ product.price|floatformat:2 }}</del><strong>${{ product.sale_price|floatformat:2 }}</strong></p>
+              <a class="btn btn-card" href="{% url 'product' product.id %}">View product</a>
+            </div>
+          </article>
+        </div>
+        {% endfor %}
+        {% if not sale_products %}
+        <div class="col-12"><p class="mb-0 text-muted">There are no special offers right now. Browse our full collection below.</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="store-section container" id="products">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Made to be shared</p>
+        <h2>Shop the collection</h2>
+      </div>
+      <a class="section-link" href="{% url 'cart_summary' %}">View your cart <span aria-hidden="true">→</span></a>
+    </div>
+    {% if products %}
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-12 col-sm-6 col-lg-3">
+        <article class="product-card h-100">
+          <a class="product-image-link" href="{% url 'product' product.id %}" aria-label="View {{ product.name }}">
+            {% if product.image %}<img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+            {% if product.is_sale %}<span class="sale-badge">On offer</span>{% endif %}
+          </a>
+          <div class="product-info">
+            <h3><a href="{% url 'product' product.id %}">{{ product.name }}</a></h3>
+            {% if product.description %}<p class="product-description">{{ product.description }}</p>{% endif %}
+            {% if product.is_sale %}
+            <p class="product-price"><del>${{ product.price|floatformat:2 }}</del><strong>${{ product.sale_price|floatformat:2 }}</strong></p>
+            {% else %}
+            <p class="product-price"><strong>${{ product.price|floatformat:2 }}</strong></p>
+            {% endif %}
+            <a class="btn btn-card" href="{% url 'product' product.id %}">View product</a>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-catalogue">
+      <h3>Our shelves are being stocked</h3>
+      <p>Please check back soon for products from Delight Foods.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="collections-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From every corner of India</p>
+          <h2>Our collections</h2>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-4"><img class="collection-image" src="{% static 'images/col1.webp' %}" alt="Delight food collection"></div>
+        <div class="col-6 col-md-4"><img class="collection-image" src="{% static 'images/col2.webp' %}" alt="Delight food collection"></div>
+        <div class="col-6 col-md-4"><img class="collection-image" src="{% static 'images/col3.webp' %}" alt="Delight food collection"></div>
+        <div class="col-6 col-md-4"><img class="collection-image" src="{% static 'images/col4.webp' %}" alt="Delight food collection"></div>
+        <div class="col-6 col-md-4"><img class="collection-image" src="{% static 'images/col5.webp' %}" alt="Delight food collection"></div>
+        <div class="col-6 col-md-4"><img class="collection-image" src="{% static 'images/col6.webp' %}" alt="Delight food collection"></div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

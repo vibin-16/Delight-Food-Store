@@ -1,0 +1,107 @@
+
+
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+<br/>
+
+<div class="card mb-3">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img src="{{ product.image.url }}" class="img-fluid rounded-start" alt="..." width=300px height="450px">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+                <center>
+              <h5 class="card-title">{{ product.name }}</h5>
+              <br/>
+              {% if product.description %}<p class="card-text">{{ product.description }}</p>{% endif %}
+{% if product.video %}
+    <video width="400" controls>
+        <source src="{{ product.video.url }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+{% endif %}
+
+
+              {% if product.is_sale %}
+
+              <div class="d-flex justify-content-center small text-warning mb-2">
+                <div class="bi-star-fill"></div>
+                &nbsp;&nbsp;Sale!&nbsp;&nbsp;
+                <div class="bi-star-fill"></div>
+                </div>
+                <!-- Product price-->
+                <strike>${{ product.price }}</strike>
+                &nbsp;
+                ${{ product.sale_price }}
+                     
+
+              {% else %}
+                ${{ product.price }} 
+               
+
+              {% endif %}
+                <br/><br/>
+                <div class="row justify-content-center">
+                  <div class="col-md-2">quantity</div>
+                  <div class="col-md-2">
+                    <select class="form-select" id="qty-cart">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                    </select>
+                </div>
+                </div>
+                <br/><br/>
+              
+              <a href="{% url 'delight' %}" class="btn btn-outline-brand">Home</a>
+
+              <button type="button" value="{{ product.id }}" class="btn btn-brand" id="add-cart">Add to Cart</button>
+              
+            </center>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+<script>
+  // click - one event  , function runs when the event happens , e- represents event object.
+$(document).on('click','#add-cart', function(e){
+  e.preventDefault(); //Prevents the default action for this event
+  $.ajax({ //sends an AJAX request to the server, allowing data to be sent and received without reloading the page.
+
+    type: 'POST', //using the post method sending the data
+    url:'{% url 'cart_add' %}', // a Django view named cart_add
+    data: {
+      product_id: $('#add-cart').val(), //Grabs the value of the #add-cart element, must be in id.
+      // product_qty: $('#qty-cart option:selected').text(), //also want to select the qty.
+      product_qty: $('#qty-cart').val(), // Corrected from .text() to .val()
+      csrfmiddlewaretoken: '{{ csrf_token }}', // security on post req
+      
+      
+      action: 'post' // optional, but useful for handling different actions in view.
+    },
+    //whenever the action completes it pass to the json file (action refers to update cart)
+    // json file contains the response data sent back from the Django view
+    success: function(json){  
+      //console.log(json) 
+      document.getElementById("cart_quantity").textContent = json.qty
+      location.reload()
+    },
+ 
+    error: function(xhr, errmsg, err){ // runs if there is an error with the AJAX request
+      //xhr: The XMLHttpRequest 
+
+
+    }
+   
+  });
+
+})
+
+</script>
+{% endblock %}
+

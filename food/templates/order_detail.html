@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h1>Order placed</h1>
+  <p>Order <strong>{{ order.order_number }}</strong> was placed on {{ order.created_at|date:'M j, Y, g:i a' }}.</p>
+  <p>Status: {{ order.get_status_display }}</p>
+
+  <h2 class="h4 mt-4">Delivery details</h2>
+  <address>
+    {{ order.full_name }}<br>
+    {{ order.address1 }}<br>
+    {% if order.address2 %}{{ order.address2 }}<br>{% endif %}
+    {{ order.city }}{% if order.state %}, {{ order.state }}{% endif %} {{ order.zipcode }}<br>
+    {{ order.country }}<br>
+    {{ order.email }} · {{ order.phone }}
+  </address>
+
+  <h2 class="h4 mt-4">Items</h2>
+  <ul class="list-group mb-3">
+    {% for item in order.items.all %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ item.product_name }} × {{ item.quantity }}</span>
+      <span>${{ item.line_total|floatformat:2 }}</span>
+    </li>
+    {% endfor %}
+    <li class="list-group-item d-flex justify-content-between fw-bold">
+      <span>Total</span><span>${{ order.total|floatformat:2 }}</span>
+    </li>
+  </ul>
+  <a href="{% url 'order_list' %}" class="btn btn-brand">My orders</a>
+  <a href="{% url 'delight' %}" class="btn btn-outline-brand">Continue shopping</a>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 400px;
+        margin-left:500px;  
+    }
+    
+  .pink-input {
+        background-color: #ffe1eb;
+        border: none;
+        padding: 15px;
+       
+    }
+  .headd{
+    text-align: center;
+    font-weight: bold;
+  }
+</style>
+<br/><br/>
+<div class="form-container">
+  <h1 class="headd">update user</h1>
+  <form method="POST" action="{% url 'update_user' %}">
+                    {% csrf_token %}
+
+                    {{ user_form.as_p }}
+     
+                    <button type="submit" class="btn text-white" style="background-color:#ff0f7b" >
+                        Update user
+                    </button>
+                    <a href="{% url 'update_password' %}" class="btn 
+btn-success">update password </a>
+                  </form>
+</div>
+{% endblock %} 
+

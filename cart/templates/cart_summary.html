@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<div class="container">
+            {% if cart_products %}
+            {% for product in cart_products %}
+            <div class="card mb-3">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="{{ product.image.url }}" class="img-fluid rounded-start" alt="...">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                        <center>
+                      <h5 class="card-title">{{ product.name }}</h5>
+                      <br/>
+                      {% if product.description %}<p class="card-text">{{ product.description }}</p>{% endif %}
+       
+                      {% if product.is_sale %}
+       
+                      <div class="d-flex justify-content-center small text-warning mb-2">
+                        <div class="bi-star-fill"></div>
+                        &nbsp;&nbsp;Sale!&nbsp;&nbsp;
+                        <div class="bi-star-fill"></div>
+                        </div>
+                        <!-- Product price-->
+                        <strike>${{ product.price }}</strike>
+                        &nbsp;
+                        ${{ product.sale_price }}
+                      {% else %}
+                        ${{ product.price }}
+                       
+       
+                      {% endif %}<br/>
+                      <div class="row justify-content-center">
+                        <div class="col-md-2">quantity</div>
+                        <div class="col-md-2">
+                          <select class="form-select" id="select{{product.id}}">
+                            {% for key, value in quantities.items %}
+                     
+                                    {% if key == product.id|slugify %} <!--if key is equal to id , also have to return str right, so slugify-->
+                                <option selected>{{ value }} </option>
+                                {% endif %}
+
+
+                            {% endfor %}
+
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                          </select>
+                      </div>
+                      </div>
+
+                      <a href="{% url 'delight' %}" class="btn btn-secondary">Home</a>
+                      <button type="button" data-index="{{product.id}}" class="btn btn-secondary update-cart">Update</button>
+                      <button type="button" data-index="{{product.id}}" class="btn btn-danger delete-product">Remove</button>
+                                         </center>
+                    </div>
+                  </div>
+                </div>
+                </div><br/>
+                {% endfor %}
+                 <h3>Total: ${{ totals }}</h3>
+                 {% if user.is_authenticated %}
+                 <a href="{% url 'checkout' %}" class="btn btn-primary mb-4">Continue to checkout</a>
+                 {% else %}
+                 <p><a href="{% url 'login' %}">Log in</a> to continue to checkout.</p>
+                 {% endif %}
+                 {% else %}
+                There's nothing in your cart
+                <br/><br/><br/><br/><br/><br/><br/><br/><br/>
+                <br/>
+                <br/>
+                <br/>
+            {% endif %}
+      
+        </div>
+<script>
+  //update cart
+  $(document).on('click','.update-cart', function(e){ //Short for "event"
+    e.preventDefault(); 
+    // grab product id
+    // this - the element that was clicked 
+    // <button data-index="5"> → it returns 5.
+    var productid = $(this).data('index');
+
+    $.ajax({ 
+    type: 'POST',
+    url:"{% url 'cart_update' %}", //in urls
+    data: {
+        product_id: $(this).data('index'),
+        product_qty: $('#select' + productid + ' option:selected').text(), //indentation matters
+        csrfmiddlewaretoken: '{{ csrf_token }}',
+        action: 'post'
+      },
+      
+      success: function(json){  
+        //console.log(json) 
+        //document.getElementById("cart_quantity").textContent = json.qty
+        location.reload();
+      },
+   
+      error: function(xhr, errmsg, err){ 
+        
+  
+  
+      }
+     
+    });
+  
+  })
+
+//delete cart
+  $(document).on('click','.delete-product', function(e){
+    e.preventDefault();
+    // grab product id
+    //var productid = $(this).data('index');
+
+
+    $.ajax({
+    type: 'POST',
+    url:'{% url 'cart_delete' %}', //in urls
+    data: {
+        product_id: $(this).data('index'),
+        csrfmiddlewaretoken: '{{ csrf_token }}',
+        action: 'post'
+      },
+     
+      success: function(json){  
+        //console.log(json)
+        //document.getElementById("cart_quantity").textContent = json.qty
+        location.reload();
+      },
+   
+      error: function(xhr, errmsg, err){
+       
+ 
+ 
+      }
+     
+    });
+ 
+  })  
+
+</script>
+{% endblock %}
+

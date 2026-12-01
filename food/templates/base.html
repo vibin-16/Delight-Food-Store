@@ -1,0 +1,164 @@
+
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delight | Food Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+      :root { --delight-ink: #28211f; --delight-muted: #766b66; --delight-brand: #9b3043; --delight-brand-dark: #792438; --delight-cream: #f8f5ef; --delight-line: #eee7df; }
+      body { background: #fff; color: var(--delight-ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      a { color: var(--delight-brand); }
+      a:hover { color: var(--delight-brand-dark); }
+      .site-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--delight-line); box-shadow: 0 4px 18px rgba(40,33,31,.05); }
+      .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .brand-link img { display: block; width: auto; height: 54px; max-width: 190px; object-fit: contain; }
+      .primary-nav, .nav-actions { display: flex; align-items: center; gap: 12px; }
+      .primary-nav a { padding: 10px 12px; color: var(--delight-ink); font-size: .9rem; font-weight: 700; text-decoration: none; }
+      .primary-nav a:hover { color: var(--delight-brand); }
+      .account-toggle { border: 0; background: transparent; color: var(--delight-ink); font-weight: 700; }
+      .cart-button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; color: #fff; background: var(--delight-brand); border-radius: 999px; text-decoration: none; font-weight: 700; }
+      .cart-button:hover { color: #fff; background: var(--delight-brand-dark); }
+      .cart-count { display: inline-grid; min-width: 23px; height: 23px; place-items: center; padding: 0 6px; color: var(--delight-brand); background: #fff; border-radius: 999px; font-size: .78rem; }
+      .btn-brand { color: #fff; background: var(--delight-brand); border-color: var(--delight-brand); }
+      .btn-brand:hover { color: #fff; background: var(--delight-brand-dark); border-color: var(--delight-brand-dark); }
+      .btn-outline-brand { color: var(--delight-brand); border-color: var(--delight-brand); }
+      .btn-outline-brand:hover { color: #fff; background: var(--delight-brand); }
+      .alert { max-width: 1140px; margin: 18px auto; }
+      .site-footer { margin-top: 72px; padding: 28px 0; color: #efe6df; background: #302725; }
+      .chat-toggle { width: 52px; height: 52px; color: #fff; background: var(--delight-brand); border: 0; border-radius: 50%; box-shadow: 0 8px 24px rgba(40,33,31,.22); font-size: 1.4rem; }
+      .chat-panel { display: none; position: fixed; right: 20px; bottom: 82px; z-index: 1000; width: min(350px, calc(100vw - 32px)); overflow: hidden; background: #fff; border: 1px solid var(--delight-line); border-radius: 16px; box-shadow: 0 16px 45px rgba(40,33,31,.2); }
+      .chat-header { padding: 14px 16px; color: #fff; background: var(--delight-brand); font-weight: 700; }
+      #chat-log { height: 220px; overflow-y: auto; padding: 14px; }
+      .chat-compose { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--delight-line); }
+      .chat-compose input { min-width: 0; flex: 1; padding: 9px 11px; border: 1px solid var(--delight-line); border-radius: 8px; }
+      .chat-compose button { padding: 8px 12px; color: #fff; background: var(--delight-brand); border: 0; border-radius: 8px; }
+      .hero-image { width: 100%; max-height: 560px; object-fit: cover; }
+      .home-intro { padding-top: 62px; padding-bottom: 64px; }
+      .eyebrow { margin-bottom: 8px; color: var(--delight-brand); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+      .home-intro h1 { margin-bottom: 14px; font-family: Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.7rem); font-weight: 700; }
+      .intro-copy { max-width: 590px; margin: 0 auto; color: var(--delight-muted); font-size: 1.1rem; }
+      .home-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+      .store-section { padding-top: 48px; padding-bottom: 48px; }
+      .offers-section { max-width: none; background: var(--delight-cream); }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+      .section-heading h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; }
+      .section-link { color: var(--delight-brand); font-weight: 700; text-decoration: none; }
+      .product-card { overflow: hidden; background: #fff; border: 1px solid var(--delight-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(40,33,31,.06); transition: transform .2s ease, box-shadow .2s ease; }
+      .product-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(40,33,31,.12); }
+      .product-image-link { position: relative; display: block; height: 220px; overflow: hidden; background: var(--delight-cream); }
+      .product-image { width: 100%; height: 100%; object-fit: cover; }
+      .sale-badge { position: absolute; top: 12px; left: 12px; padding: 6px 10px; color: #fff; background: var(--delight-brand); border-radius: 999px; font-size: .76rem; font-weight: 800; }
+      .product-info { display: flex; min-height: 190px; flex-direction: column; padding: 17px; }
+      .product-info h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 750; }
+      .product-info h3 a { color: var(--delight-ink); text-decoration: none; }
+      .product-description { display: -webkit-box; min-height: 40px; overflow: hidden; color: var(--delight-muted); font-size: .9rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+      .product-price { display: flex; align-items: center; gap: 9px; margin: auto 0 14px; }
+      .product-price del { color: var(--delight-muted); }
+      .product-price strong { color: var(--delight-brand); font-size: 1.1rem; }
+      .btn-card { width: 100%; color: var(--delight-brand); border: 1px solid var(--delight-brand); border-radius: 8px; font-weight: 700; }
+      .btn-card:hover { color: #fff; background: var(--delight-brand); }
+      .empty-catalogue { padding: 36px; text-align: center; background: var(--delight-cream); border-radius: 14px; }
+      .collections-section { padding: 48px 0 12px; background: var(--delight-cream); }
+      .collection-image { width: 100%; aspect-ratio: 1.45; object-fit: cover; border-radius: 12px; }
+      .content-page { padding-top: 56px; padding-bottom: 64px; }
+      .page-hero { padding: 48px; background: var(--delight-cream); border-radius: 18px; }
+      .page-hero h1 { max-width: 760px; font-family: Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; }
+      .page-lead { max-width: 760px; color: var(--delight-muted); font-size: 1.1rem; line-height: 1.8; }
+      .story-card, .contact-card { height: 100%; padding: 28px; background: #fff; border: 1px solid var(--delight-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(40,33,31,.05); }
+      .story-card h2, .contact-card h2 { font-family: Georgia, serif; font-size: 1.55rem; font-weight: 700; }
+      .contact-form label { margin: 0 0 7px; font-weight: 700; }
+      .contact-form .form-control { padding: 11px 13px; border-color: var(--delight-line); border-radius: 8px; }
+      .footer-links { display: flex; gap: 18px; }
+      .footer-links a { color: #efe6df; text-decoration: none; }
+      .footer-links a:hover { text-decoration: underline; }
+      @media (max-width: 760px) {
+        .header-inner { min-height: 70px; flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+        .brand-link img { height: 42px; }
+        .primary-nav { order: 3; width: 100%; justify-content: center; gap: 2px; }
+        .primary-nav a { padding: 6px 10px; }
+        .nav-actions { gap: 4px; }
+        .home-intro { padding-top: 42px; padding-bottom: 46px; }
+        .product-image-link { height: 190px; }
+        .section-heading { align-items: start; flex-direction: column; }
+      }
+    </style>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    {% include 'nav.html' %}
+        
+    {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                {{ message }} 
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+
+        {% endif %}
+    
+        {% block content %}
+        {% endblock %}
+    <footer class="site-footer">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div><span class="fw-bold">Delight Foods</span><div class="small mt-1">Traditional favourites, delivered with care.</div></div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="{% url 'about' %}">About</a>
+          <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+<div id="chat-circle" class="position-fixed" style="bottom: 20px; right: 20px; z-index: 1000;">
+    <button class="chat-toggle" type="button" onclick="toggleChatbox()" aria-label="Open chat assistant">💬</button>
+</div>
+
+<div id="chat-box" class="chat-panel" role="dialog" aria-label="Chat assistant">
+    <div class="chat-header">Delight assistant</div>
+    <div id="chat-log" aria-live="polite"></div>
+    <div class="chat-compose">
+      <input type="text" id="chat-input" placeholder="Ask us a question..." aria-label="Message">
+      <button type="button" onclick="sendMessage()">Send</button>
+    </div>
+</div>
+<script>
+function toggleChatbox() {
+    var chatBox = document.getElementById("chat-box");
+    chatBox.style.display = chatBox.style.display === "block" ? "none" : "block";
+}
+
+function sendMessage() {
+    var input = document.getElementById("chat-input");
+    var userMsg = input.value;
+    if (!userMsg) return;
+
+    var chatLog = document.getElementById("chat-log");
+    const userLine = document.createElement('div');
+    userLine.textContent = `You: ${userMsg}`;
+    chatLog.appendChild(userLine);
+    input.value = "";
+
+    fetch(`/chatbot/get-response/?msg=${encodeURIComponent(userMsg)}`)
+        .then(response => response.json())
+        .then(data => {
+            const botLine = document.createElement('div');
+            botLine.textContent = `Bot: ${data.reply}`;
+            chatLog.appendChild(botLine);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        })
+        .catch(() => {
+            const errorLine = document.createElement('div');
+            errorLine.textContent = 'The chat service is unavailable right now.';
+            chatLog.appendChild(errorLine);
+        });
+}
+</script>
+
+</body>
+</html>
+
+

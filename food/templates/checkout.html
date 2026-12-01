@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h1>Checkout</h1>
+  <p>Enter your delivery details to place your order. This demo does not process payments.</p>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Place order</button>
+        <a href="{% url 'cart_summary' %}" class="btn btn-outline-secondary">Back to cart</a>
+      </form>
+    </div>
+    <div class="col-lg-5">
+      <h2 class="h4">Your items</h2>
+      <ul class="list-group mb-3">
+        {% for item in cart_items %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ item.product.name }} × {{ item.quantity }}</span>
+          <span>${{ item.unit_price|floatformat:2 }}</span>
+        </li>
+        {% endfor %}
+        <li class="list-group-item d-flex justify-content-between fw-bold">
+          <span>Total</span><span>${{ total|floatformat:2 }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 400px;
+        margin-left:500px;
+      
+        
+    }
+    
+  .pink-input {
+        background-color: #ffe1eb;
+        border: none;
+        padding: 15px;
+       
+    }
+  .headd{
+    text-align: center;
+    font-weight: bold;
+  }
+</style>
+<br/><br/>
+<div class="form-container">
+  <h1 class="headd">Create<br>Account</h1>
+  <form method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+     
+                    <button type="submit" class="btn text-white" style="background-color:#ff0f7b" >
+                        Register
+                    </button>
+                  </form>
+</div>
+{% endblock %} 
+

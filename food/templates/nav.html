@@ -1,0 +1,42 @@
+{% load static %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="{% url 'delight' %}" aria-label="Delight Foods home">
+      <img src="{% static 'images/logo.avif' %}" alt="Delight Foods">
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="{% url 'delight' %}">Home</a>
+      <a href="{% url 'delight' %}#products">Shop</a>
+      <a href="{% url 'delight' %}#offers">Offers</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="cart-button" href="{% url 'cart_summary' %}">
+        <i class="bx bx-shopping-bag" aria-hidden="true"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cart_quantity">{{ cart|length }}</span>
+      </a>
+      <div class="dropdown">
+        <button class="account-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+          <i class="bx bx-user-circle fs-3" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          {% if user.is_authenticated %}
+            <li><span class="dropdown-item-text text-muted">Hi, {{ user.first_name|default:user.username }}</span></li>
+            <li><a class="dropdown-item" href="{% url 'update_user' %}">Profile</a></li>
+            <li><a class="dropdown-item" href="{% url 'update_info' %}">Address details</a></li>
+            <li><a class="dropdown-item" href="{% url 'order_list' %}">My orders</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'logout' %}">Log out</a></li>
+          {% else %}
+            <li><a class="dropdown-item" href="{% url 'login' %}">Log in</a></li>
+            <li><a class="dropdown-item" href="{% url 'register' %}">Create account</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>

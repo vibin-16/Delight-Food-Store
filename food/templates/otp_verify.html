@@ -1,0 +1,14 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Verify OTP</h2>
+    <form method="POST" action="{% url 'verify_otp' %}">
+
+        {% csrf_token %}
+        <label>Enter OTP:</label>
+        <input type="text" name="otp" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        <button type="submit" class="btn btn-primary mt-3">Verify</button>
+    </form>
+</div>
+{% endblock %}

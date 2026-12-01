@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container content-page">
+  <section class="page-hero mb-4">
+    <p class="eyebrow">A taste of tradition</p>
+    <h1>Good food brings people together.</h1>
+    <p class="page-lead mb-4">Delight is a place to explore familiar regional favourites, from sweets and snacks to masalas, pickles, rice, sharbat, and bakery treats.</p>
+    <a class="btn btn-brand btn-lg" href="{% url 'delight' %}#products">Explore the collection</a>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <section class="story-card">
+        <h2>Our collection</h2>
+        <p class="text-muted mb-0">Browse the catalogue, learn about each product, and find something for everyday meals, celebrations, or sharing with family and friends.</p>
+      </section>
+    </div>
+    <div class="col-md-6">
+      <section class="story-card">
+        <h2>Made for easy shopping</h2>
+        <p class="text-muted mb-3">Create an account, save items in your cart, and keep track of your orders from one place.</p>
+        <a href="{% url 'contact' %}" class="section-link">Questions? Get in touch <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}
